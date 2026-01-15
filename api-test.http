@@ -1,0 +1,35 @@
+### Variables
+@baseUrl = http://localhost:8080
+@estateId = 94eb5a41-6318-43fe-a62d-a6d2dcf816a0
+
+### Create Estate
+POST {{baseUrl}}/estate
+Content-Type: application/json
+
+{
+  "width": 10,
+  "length": 10
+}
+
+### Aad Tree to Estate
+POST {{baseUrl}}/estate/{{estateId}}/tree
+Content-Type: application/json
+
+{
+  "x": 1,
+  "y": 1,
+  "height": 5
+}
+
+### Get Estate Stats
+GET {{baseUrl}}/estate/{{estateId}}/stats
+Accept: application/json
+
+### Get Drone Plan
+GET {{baseUrl}}/estate/{{estateId}}/drone-plan
+Accept: application/json
+
+
+### Get Drone Plan (With max_distance)
+GET {{baseUrl}}/estate/{{estateId}}/drone-plan?max_distance=500
+Accept: application/json
